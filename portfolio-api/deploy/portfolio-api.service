@@ -1,0 +1,46 @@
+# ─── Systemd service for portfolio-api ───────────────────────────────────────
+# Deploy to: /etc/systemd/system/portfolio-api.service
+#
+# Then run:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable portfolio-api   ← auto-start on server reboot
+#   sudo systemctl start portfolio-api    ← start now
+#   sudo systemctl status portfolio-api   ← check status
+#   sudo journalctl -u portfolio-api -f   ← live logs (like tail -f)
+#
+# Laravel equivalent: php-fpm.service managed by systemd
+
+[Unit]
+Description=Phanna Ty Portfolio API
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+
+# Where your JAR lives on the server
+WorkingDirectory=/var/www/portfolio-api
+
+# Environment variables — equivalent to .env in Laravel
+# Set real values in /etc/systemd/system/portfolio-api.service.d/env.conf
+# or use an EnvironmentFile
+Environment="JAVA_OPTS=-Xms256m -Xmx512m"
+Environment="DB_USERNAME=portfolio_user"
+Environment="DB_PASSWORD=CHANGE_THIS_PASSWORD"
+Environment="JWT_SECRET=CHANGE_THIS_TO_A_LONG_RANDOM_STRING_AT_LEAST_256_BITS"
+
+# The command to run — equivalent to: php artisan serve --port=8088
+ExecStart=/usr/bin/java ${JAVA_OPTS} \
+    -jar /var/www/portfolio-api/portfolio-api.jar \
+    --spring.profiles.active=prod
+
+# Restart automatically on crash — like supervisor in Laravel deployments
+Restart=on-failure
+RestartSec=10
+
+# Logs go to journald — view with: journalctl -u portfolio-api -f
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

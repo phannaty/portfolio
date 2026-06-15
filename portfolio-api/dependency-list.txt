@@ -1,0 +1,16 @@
+
+The following files have been resolved:
+   org.springframework.boot:spring-boot-starter-data-jpa:jar:3.5.0:compile -- module spring.boot.starter.data.jpa [auto]
+   org.springframework.boot:spring-boot-starter-security:jar:3.5.0:compile -- module spring.boot.starter.security [auto]
+   org.springframework.boot:spring-boot-starter-validation:jar:3.5.0:compile -- module spring.boot.starter.validation [auto]
+   org.springframework.boot:spring-boot-starter-web:jar:3.5.0:compile -- module spring.boot.starter.web [auto]
+   com.mysql:mysql-connector-j:jar:9.2.0:runtime -- module mysql.connector.j (auto)
+   org.springframework.boot:spring-boot-starter-actuator:jar:3.5.0:compile -- module spring.boot.starter.actuator [auto]
+   com.h2database:h2:jar:2.3.232:runtime -- module com.h2database [auto]
+   io.jsonwebtoken:jjwt-api:jar:0.12.6:compile -- module jjwt.api (auto)
+   io.jsonwebtoken:jjwt-impl:jar:0.12.6:runtime -- module jjwt.impl (auto)
+   io.jsonwebtoken:jjwt-jackson:jar:0.12.6:runtime -- module jjwt.jackson (auto)
+   org.projectlombok:lombok:jar:1.18.38:compile (optional) -- module lombok
+   org.springframework.boot:spring-boot-starter-test:jar:3.5.0:test -- module spring.boot.starter.test [auto]
+   org.springframework.security:spring-security-test:jar:6.5.0:test -- module spring.security.test [auto]
+
