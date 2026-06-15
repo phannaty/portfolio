@@ -239,6 +239,35 @@
         </div>
       </div>
 
+      <!-- ─── DevOps & Infrastructure ────────────────────────────────── -->
+      <div class="mb-14">
+        <div class="rounded-2xl border border-white/8 bg-white/3 px-7 py-6">
+          <p class="text-xs font-mono text-blue-300/40 uppercase tracking-widest mb-5">Infrastructure & DevOps</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+            <div
+              v-for="item in devops"
+              :key="item.title"
+              class="flex items-start gap-3 p-3.5 rounded-xl bg-white/3 border border-white/6 hover:border-white/12 transition-colors"
+            >
+              <div class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                <HugeiconsIcon :icon="item.icon" :size="13" class="text-blue-300/60" />
+              </div>
+              <div>
+                <p class="text-white text-xs font-semibold leading-none mb-1.5">{{ item.title }}</p>
+                <p class="text-gray-500 text-xs leading-relaxed">{{ item.desc }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span
+              v-for="tool in devopsTools"
+              :key="tool"
+              class="px-2.5 py-1 bg-white/4 border border-white/8 rounded-lg text-xs text-gray-400 font-mono"
+            >{{ tool }}</span>
+          </div>
+        </div>
+      </div>
+
       <!-- ─── Built with ────────────────────────────────────────────── -->
       <div class="rounded-2xl border border-white/8 bg-white/3 px-7 py-6">
         <p class="text-xs font-mono text-blue-300/40 uppercase tracking-widest mb-5">
@@ -305,6 +334,17 @@ const navCards = [
   { to: '/projects',   icon: RocketIcon,      label: 'Projects',   desc: 'Products I built from idea to production'       },
   { to: '/skills',     icon: Settings01Icon,  label: 'Skills',     desc: 'Backend, frontend, mobile & infrastructure'     },
 ]
+
+const devops = [
+  { icon: ServerStack01Icon,  title: 'Cloud Infrastructure',   desc: 'AWS and DigitalOcean — provisioning, scaling, and managing 6+ live production environments across multiple projects.' },
+  { icon: TerminalIcon,       title: 'Linux & Nginx',          desc: 'Ubuntu server administration, Nginx reverse proxy, SSL/TLS termination, virtual hosts, and performance tuning.' },
+  { icon: DatabaseSync01Icon, title: 'Self-hosted / Synology', desc: 'Synology NAS configured for local and remote corporate web hosting, backups, and internal file management.' },
+  { icon: Mail01Icon,         title: 'Mail Server',            desc: 'Configured and maintained corporate mail for 500+ staff — delivery monitoring, spam filtering, and ongoing optimization.' },
+  { icon: RocketIcon,         title: 'Production Operations',  desc: 'Deployment pipelines, uptime monitoring, incident response, and security patching across all live products.' },
+  { icon: ShieldKeyIcon,      title: 'BCP & Recovery',         desc: 'Business continuity team member — ensured rapid core system recovery during bank-level activation events.' },
+]
+
+const devopsTools = ['AWS', 'DigitalOcean', 'Nginx', 'Ubuntu', 'Linux', 'Synology', 'SSL / Certbot', 'Bash', 'Git']
 
 const sereiStats = [
   { value: '12',       label: 'Feature modules'     },

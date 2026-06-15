@@ -4,7 +4,7 @@
     <nav class="fixed top-0 inset-x-0 z-50 bg-[#031b4e]/80 backdrop-blur-sm border-b border-gray-800">
       <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
         <RouterLink to="/" class="flex items-center hover:opacity-80 transition-opacity">
-          <img src="/logo-icon.png" alt="Phanna Ty" class="h-8 w-auto" />
+          <img src="/logo-icon-light.png" alt="Phanna Ty" class="h-8 w-auto" />
         </RouterLink>
         <div class="flex items-center gap-6 text-sm text-gray-400">
           <RouterLink
