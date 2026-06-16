@@ -19,4 +19,7 @@ cp target/*.jar /opt/portfolio/portfolio-api.jar
 echo "==> Restarting Spring Boot..."
 systemctl restart portfolio-api
 
+echo "==> Reloading nginx..."
+systemctl reload nginx
+
 echo "==> Done. Site is live."
