@@ -2,22 +2,32 @@ package com.phannaty.portfolio.service;
 
 import com.phannaty.portfolio.dto.ContactRequest;
 import com.phannaty.portfolio.dto.ContactResponse;
+import com.phannaty.portfolio.model.ContactMessage;
+import com.phannaty.portfolio.repository.ContactMessageRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
- * For now, this logs the contact message.
- * In a real app you'd send an email here (Spring Mail / SendGrid).
- * Phase 5 (deploy) is a good time to wire up email sending.
+ * Persists contact form submissions so they aren't lost between log rotations.
+ * In a real app you'd also send an email here (Spring Mail / SendGrid) —
+ * that's still a good next step, but out of scope for now.
  */
 @Service
+@RequiredArgsConstructor
 @Slf4j
 public class ContactService {
 
+    private final ContactMessageRepository contactMessageRepository;
+
     public ContactResponse send(ContactRequest request) {
-        // Log the contact message — replace with email sending later
-        log.info("Contact form received — from: {} <{}>, message: {}",
-                request.getName(), request.getEmail(), request.getMessage());
+        contactMessageRepository.save(ContactMessage.builder()
+                .name(request.getName())
+                .email(request.getEmail())
+                .message(request.getMessage())
+                .build());
+
+        log.info("Contact form received — from: {} <{}>", request.getName(), request.getEmail());
 
         return ContactResponse.builder()
                 .success(true)

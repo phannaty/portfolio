@@ -157,7 +157,7 @@
 import { ref, reactive } from 'vue'
 import { HugeiconsIcon } from '@hugeicons/vue'
 import {
-  Mail01Icon, CallIcon, Globe02Icon, Location01Icon,
+  Mail01Icon, CallIcon, Location01Icon,
   ArrowRight01Icon, ArrowUpRight01Icon,
   CheckmarkCircle01Icon, User02Icon,
 } from '@hugeicons/core-free-icons'
@@ -171,7 +171,6 @@ const success    = ref(null)
 const contactItems = [
   { label: 'Email',    icon: Mail01Icon,     value: 'phanna.ty88@gmail.com', href: 'mailto:phanna.ty88@gmail.com' },
   { label: 'Phone',    icon: CallIcon,       value: '+855 98 889 007',        href: 'tel:+85598889007'            },
-  { label: 'Website',  icon: Globe02Icon,    value: 'serei.me',              href: 'https://serei.me', external: true },
   { label: 'Location', icon: Location01Icon, value: 'Phnom Penh, Cambodia',  href: null                          },
 ]
 

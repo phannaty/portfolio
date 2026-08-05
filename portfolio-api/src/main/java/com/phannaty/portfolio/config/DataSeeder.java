@@ -10,6 +10,7 @@ import com.phannaty.portfolio.repository.ProjectRepository;
 import com.phannaty.portfolio.repository.SkillCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -40,6 +41,10 @@ public class DataSeeder implements ApplicationRunner {
     private final AdminUserRepository adminUserRepository;
     private final PasswordEncoder passwordEncoder;
 
+    // Override via ADMIN_PASSWORD env var in production — never rely on the dev default.
+    @Value("${admin.seed-password:REDACTED}")
+    private String adminSeedPassword;
+
     @Override
     public void run(ApplicationArguments args) {
         // Guard: skip if data already exists (production safety)
@@ -61,10 +66,10 @@ public class DataSeeder implements ApplicationRunner {
         // BCrypt hashes the password — never store plain text
         adminUserRepository.save(AdminUser.builder()
                 .username("admin")
-                .password(passwordEncoder.encode("REDACTED"))
+                .password(passwordEncoder.encode(adminSeedPassword))
                 .build());
 
-        log.info("Admin user seeded. Username: admin / Password: REDACTED");
+        log.info("Admin user seeded. Username: admin. Set ADMIN_PASSWORD in prod — never rely on the dev default.");
     }
 
     private void seedExperiences() {

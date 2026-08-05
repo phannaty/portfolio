@@ -1,6 +1,7 @@
 package com.phannaty.portfolio.config;
 
 import com.phannaty.portfolio.dto.ApiErrorResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
  * With this class, all errors return clean JSON — essential for REST APIs.
  */
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
 
     /**
@@ -89,6 +91,11 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleGenericError(Exception ex) {
+
+        // Never swallow this silently — this is the only place an unexpected
+        // server error is visible. Laravel equivalent: the automatic entry
+        // Handler.php writes to storage/logs/laravel.log before rendering.
+        log.error("Unhandled exception", ex);
 
         ApiErrorResponse response = ApiErrorResponse.builder()
                 .status(HttpStatus.INTERNAL_SERVER_ERROR.value())  // 500

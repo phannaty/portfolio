@@ -2,7 +2,9 @@ package com.phannaty.portfolio.controller;
 
 import com.phannaty.portfolio.dto.LoginRequest;
 import com.phannaty.portfolio.dto.LoginResponse;
+import com.phannaty.portfolio.security.ClientIpResolver;
 import com.phannaty.portfolio.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -24,11 +26,14 @@ public class AuthController {
      *
      * Returns: { "token": "eyJ...", "type": "Bearer", "username": "admin" }
      *
+     * Rate-limited per client IP (see LoginRateLimiter) to slow down brute force.
+     *
      * Laravel equivalent:
-     *   Route::post('/login', [AuthController::class, 'login']);
+     *   Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
      */
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
-        return ResponseEntity.ok(authService.login(request));
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request,
+                                               HttpServletRequest httpRequest) {
+        return ResponseEntity.ok(authService.login(request, ClientIpResolver.resolve(httpRequest)));
     }
 }

@@ -2,7 +2,10 @@ package com.phannaty.portfolio.controller;
 
 import com.phannaty.portfolio.dto.ContactRequest;
 import com.phannaty.portfolio.dto.ContactResponse;
+import com.phannaty.portfolio.security.ClientIpResolver;
+import com.phannaty.portfolio.security.ContactRateLimiter;
 import com.phannaty.portfolio.service.ContactService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ContactController {
 
     private final ContactService contactService;
+    private final ContactRateLimiter contactRateLimiter;
 
     /**
      * POST /api/v1/contact
@@ -34,7 +38,9 @@ public class ContactController {
      *   and caught by GlobalExceptionHandler → returns 422 JSON.
      */
     @PostMapping("/contact")
-    public ResponseEntity<ContactResponse> sendContact(@Valid @RequestBody ContactRequest request) {
+    public ResponseEntity<ContactResponse> sendContact(@Valid @RequestBody ContactRequest request,
+                                                        HttpServletRequest httpRequest) {
+        contactRateLimiter.checkAllowed(ClientIpResolver.resolve(httpRequest));
         ContactResponse response = contactService.send(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }

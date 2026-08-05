@@ -28,6 +28,7 @@ Environment="JAVA_OPTS=-Xms256m -Xmx512m"
 Environment="DB_USERNAME=portfolio_user"
 Environment="DB_PASSWORD=CHANGE_THIS_PASSWORD"
 Environment="JWT_SECRET=CHANGE_THIS_TO_A_LONG_RANDOM_STRING_AT_LEAST_256_BITS"
+Environment="ADMIN_PASSWORD=CHANGE_THIS_TO_A_STRONG_PASSWORD"
 
 # The command to run — equivalent to: php artisan serve --port=8088
 ExecStart=/usr/bin/java ${JAVA_OPTS} \

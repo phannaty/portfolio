@@ -24,6 +24,27 @@ public class ProjectService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Project not found"));
     }
 
+    public Project create(Project project) {
+        // Ignore any client-supplied id — otherwise a crafted request could
+        // overwrite an existing row instead of creating a new one.
+        project.setId(null);
+        return projectRepository.save(project);
+    }
+
+    public Project update(Long id, Project updated) {
+        Project existing = getById(id);
+        existing.setName(updated.getName());
+        existing.setRole(updated.getRole());
+        existing.setUrl(updated.getUrl());
+        existing.setAppStoreUrl(updated.getAppStoreUrl());
+        existing.setPlayStoreUrl(updated.getPlayStoreUrl());
+        existing.setPeriod(updated.getPeriod());
+        existing.setSortOrder(updated.getSortOrder());
+        existing.setStack(updated.getStack());
+        existing.setHighlights(updated.getHighlights());
+        return projectRepository.save(existing);
+    }
+
     public void delete(Long id) {
         projectRepository.delete(getById(id));
     }

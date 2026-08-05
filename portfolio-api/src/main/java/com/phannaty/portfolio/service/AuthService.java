@@ -3,6 +3,7 @@ package com.phannaty.portfolio.service;
 import com.phannaty.portfolio.dto.LoginRequest;
 import com.phannaty.portfolio.dto.LoginResponse;
 import com.phannaty.portfolio.security.JwtUtil;
+import com.phannaty.portfolio.security.LoginRateLimiter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -25,14 +26,21 @@ public class AuthService {
 
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
+    private final LoginRateLimiter loginRateLimiter;
 
-    public LoginResponse login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request, String clientKey) {
+
+        // Throws 429 if this client has hit the attempt limit for the window
+        loginRateLimiter.checkAllowed(clientKey);
 
         // Throws BadCredentialsException if username or password is wrong
         // Laravel equivalent: Auth::attempt(['username' => ..., 'password' => ...])
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
+
+        // Success — clear this client's attempt count
+        loginRateLimiter.reset(clientKey);
 
         // Credentials are valid — generate a JWT token
         String token = jwtUtil.generateToken(request.getUsername());

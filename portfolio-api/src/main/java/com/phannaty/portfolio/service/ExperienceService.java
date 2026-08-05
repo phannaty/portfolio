@@ -28,6 +28,9 @@ public class ExperienceService {
 
     // POST — Laravel: Experience::create($data)
     public Experience create(Experience experience) {
+        // Ignore any client-supplied id — otherwise a crafted request could
+        // overwrite an existing row instead of creating a new one.
+        experience.setId(null);
         return experienceRepository.save(experience);
     }
 

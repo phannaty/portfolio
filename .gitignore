@@ -1,0 +1,7 @@
+# Microsoft Office lock files
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+
+# OS cruft
+.DS_Store
