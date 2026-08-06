@@ -79,8 +79,8 @@ public class DataSeeder implements ApplicationRunner {
                 .company("HH Bank (Cambodia) Plc.")
                 .role("Web Development Manager")
                 .periodStart("September 2022")
-                .periodEnd("Present")
-                .current(true)
+                .periodEnd("June 2026")
+                .current(false)
                 .sortOrder(1)
                 .responsibilities(List.of(
                     "Lead the UX/UI and development of secure, scalable applications across web and mobile platforms to support both internal operations and customer-facing banking services.",
@@ -137,15 +137,15 @@ public class DataSeeder implements ApplicationRunner {
                 .name("HH Bank Staff Portal")
                 .url(null)
                 .role("Architect & Lead Developer")
-                .period("2022 – Present")
+                .period("2022 – June 2026")
                 .sortOrder(2)
                 .stack(List.of("Laravel", "Vue.js", "Inertia.js", "Core Banking APIs", "2FA / RBAC"))
                 .highlights(List.of(
-                    "Architected and developed the bank-wide Staff Portal, modernizing internal workflows with a comprehensive e-leave system and inter-departmental communication tools.",
-                    "Rolled out critical security and usability features, including 2-Factor Authentication (2FA) and comprehensive UI enhancements.",
+                    "Designed and built the bank's Staff Portal from the ground up — full ownership of architecture, UI/UX, and delivery — modernizing internal workflows with a comprehensive e-leave system and inter-departmental communication tools.",
+                    "Designed a custom UI/UX system from scratch, then built dedicated department portals: Treasury (daily exchange rate updates in NBC format), Operations (special/flagged account number management), HR (careers page and applicant tracking), and Customer Service (a ticketing system for logging, tracking, and resolving customer complaints and reviews), among others.",
+                    "Rolled out critical security and usability features, including 2-Factor Authentication (2FA) across the portal.",
                     "Integrated core banking APIs for real-time account and transaction data synchronization across internal and external digital applications.",
-                    "Implemented precise Role-Based Access Control (RBAC) across departmental portals, streamlining HR applicant tracking and automating Treasury exchange rate updates using the NBC format.",
-                    "Created a contact-center ticketing system to efficiently manage and resolve customer issues."
+                    "Implemented precise Role-Based Access Control (RBAC) so each department only accesses its own portal and data."
                 ))
                 .build(),
 
