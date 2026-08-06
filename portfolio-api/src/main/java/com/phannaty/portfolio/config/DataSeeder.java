@@ -141,11 +141,26 @@ public class DataSeeder implements ApplicationRunner {
                 .sortOrder(2)
                 .stack(List.of("Laravel", "Vue.js", "Inertia.js", "Core Banking APIs", "2FA / RBAC"))
                 .highlights(List.of(
-                    "Designed and built the bank's Staff Portal from the ground up — full ownership of architecture, UI/UX, and delivery — modernizing internal workflows with a comprehensive e-leave system and inter-departmental communication tools.",
-                    "Designed a custom UI/UX system from scratch, then built dedicated department portals: Treasury (daily exchange rate updates in NBC format), Operations (special/flagged account number management), HR (careers page and applicant tracking), and Customer Service (a ticketing system for logging, tracking, and resolving customer complaints and reviews), among others.",
-                    "Rolled out critical security and usability features, including 2-Factor Authentication (2FA) across the portal.",
+                    "Architected and developed the bank-wide Staff Portal, modernizing internal workflows with a comprehensive e-leave system and inter-departmental communication tools.",
+                    "Rolled out critical security and usability features, including 2-Factor Authentication (2FA) and comprehensive UI enhancements.",
                     "Integrated core banking APIs for real-time account and transaction data synchronization across internal and external digital applications.",
-                    "Implemented precise Role-Based Access Control (RBAC) so each department only accesses its own portal and data."
+                    "Implemented precise Role-Based Access Control (RBAC) across departmental portals, streamlining HR applicant tracking and automating Treasury exchange rate updates using the NBC format.",
+                    "Created a contact-center ticketing system to efficiently manage and resolve customer issues."
+                ))
+                .build(),
+
+            Project.builder()
+                .name("HH Bank Website")
+                .url("hhbank.com.kh")
+                .role("Architect & Lead Developer")
+                .period("2022 – June 2026")
+                .sortOrder(3)
+                .stack(List.of("Laravel", "Vue.js", "Inertia.js", "Multi-Portal CMS"))
+                .highlights(List.of(
+                    "Designed and built HH Bank's official public website from the ground up — full ownership of architecture, UI/UX, and delivery, built with my own UI/UX design from scratch.",
+                    "Built dedicated department portals so each team could independently publish and update their own section: Treasury (daily exchange rate updates in NBC format), Operations (special/flagged account number management), HR (careers page and applicant tracking), and Customer Service (a portal for customer complaints and reviews), among others.",
+                    "Implemented department-scoped access control so each portal only exposes the tools relevant to that team, without developer involvement for routine content updates.",
+                    "Integrated with core banking systems for real-time data such as exchange rates and account status where required."
                 ))
                 .build(),
 
@@ -154,7 +169,7 @@ public class DataSeeder implements ApplicationRunner {
                 .url("cambodiatrade.com")
                 .role("Contributing Developer")
                 .period("2019 – 2022")
-                .sortOrder(3)
+                .sortOrder(4)
                 .stack(List.of("Laravel", "Vue.js", "Wing Bank / FI payments", "Logistics APIs"))
                 .highlights(List.of(
                     "Contributed to the development of Cambodia's first national B2B2C e-commerce marketplace.",
@@ -167,7 +182,7 @@ public class DataSeeder implements ApplicationRunner {
                 .url("ecoapp.asia")
                 .role("Full-Stack Developer")
                 .period("2018 – 2020")
-                .sortOrder(4)
+                .sortOrder(5)
                 .stack(List.of("OpenCart", "PHP", "MySQL", "Multi-Vendor", "Multi-language"))
                 .highlights(List.of(
                     "Built a multi-vendor social commerce marketplace on OpenCart, supporting community-based vendors across cafes, restaurants, retail, and services.",
@@ -180,7 +195,7 @@ public class DataSeeder implements ApplicationRunner {
                 .url("cccbic.org")
                 .role("Full-Stack Developer")
                 .period("2017 – 2018")
-                .sortOrder(5)
+                .sortOrder(6)
                 .stack(List.of("Laravel", "MySQL"))
                 .highlights(List.of(
                     "Built a comprehensive national business directory with advanced search and an admin management backend used by the Chamber to maintain its member registry."
@@ -192,7 +207,7 @@ public class DataSeeder implements ApplicationRunner {
                 .url("larue.com.kh")
                 .role("Full-Stack Developer & DevOps")
                 .period("2016 – 2022")
-                .sortOrder(6)
+                .sortOrder(7)
                 .stack(List.of("Laravel", "OpenCart", "Vue.js", "MySQL", "AWS", "Nginx"))
                 .highlights(List.of(
                     "Developed and maintained the official e-commerce platform for Larue — a premium beer brand distributed across Cambodia.",
@@ -207,7 +222,7 @@ public class DataSeeder implements ApplicationRunner {
                 .url("theplace.com.kh")
                 .role("Web Developer")
                 .period("2019 – 2022")
-                .sortOrder(7)
+                .sortOrder(8)
                 .stack(List.of("Laravel", "Vue.js", "MySQL", "Nginx"))
                 .highlights(List.of(
                     "Built the official website for The Place — one of Phnom Penh's premium fitness and wellness centers.",
@@ -223,7 +238,7 @@ public class DataSeeder implements ApplicationRunner {
                 .playStoreUrl("https://play.google.com/store/apps/details?id=gs1cambodia.org.app")
                 .role("Mobile Developer & Backend")
                 .period("2016 – 2017")
-                .sortOrder(8)
+                .sortOrder(9)
                 .stack(List.of("Flutter", "Laravel", "REST APIs", "Barcode Scanning"))
                 .highlights(List.of(
                     "Built a cross-platform product verification mobile app for GS1 Cambodia — the national barcode standards authority.",
