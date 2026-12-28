@@ -35,7 +35,7 @@ public class ProfileController {
                 .summary("Full-stack developer with 10+ years of experience in Laravel, Vue.js, Flutter, " +
                          "and API integration, specializing in building scalable web platforms and business " +
                          "automation solutions across banking, e-commerce, and SME sectors.")
-                .email("phanna.ty@hotmail.com")
+                .email("phanna.ty88@gmail.com")
                 .phone("098889007")
                 .website("phanna.info")
                 .location("Phnom Penh, Cambodia")

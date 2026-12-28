@@ -41,7 +41,7 @@ class ProfileControllerTest {
             .andExpect(content().contentType("application/json")) // assert JSON response
             .andExpect(jsonPath("$.name").value("Phanna Ty"))
             .andExpect(jsonPath("$.title").value("Full-stack Developer"))
-            .andExpect(jsonPath("$.email").value("phanna.ty@hotmail.com"))
+            .andExpect(jsonPath("$.email").value("phanna.ty88@gmail.com"))
             .andExpect(jsonPath("$.openToWork").isArray())
             .andExpect(jsonPath("$.openToWork[0]").value("Fintech"));
 
