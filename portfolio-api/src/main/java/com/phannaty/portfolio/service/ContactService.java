@@ -10,8 +10,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * Persists contact form submissions so they aren't lost between log rotations.
- * In a real app you'd also send an email here (Spring Mail / SendGrid) —
- * that's still a good next step, but out of scope for now.
+ * The owner is then told by email.
  */
 @Service
 @RequiredArgsConstructor
@@ -19,15 +18,18 @@ import org.springframework.stereotype.Service;
 public class ContactService {
 
     private final ContactMessageRepository contactMessageRepository;
+    private final ContactNotifier contactNotifier;
 
     public ContactResponse send(ContactRequest request) {
-        contactMessageRepository.save(ContactMessage.builder()
+        ContactMessage saved = contactMessageRepository.save(ContactMessage.builder()
                 .name(request.getName())
                 .email(request.getEmail())
                 .message(request.getMessage())
                 .build());
 
         log.info("Contact form received — from: {} <{}>", request.getName(), request.getEmail());
+
+        contactNotifier.notifyOwner(saved);
 
         return ContactResponse.builder()
                 .success(true)

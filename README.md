@@ -20,6 +20,7 @@ I have worked mainly with Laravel for 10+ years. This is my first project in Jav
 - Serves profile, experience, project and skill data through a versioned REST API
 - Protects write endpoints with stateless JWT authentication
 - Limits login attempts (5 per minute) and contact messages (3 per minute) per client IP
+- Saves contact messages and emails them to the site owner in the background
 - Validates login and contact input, and returns errors as JSON from one global exception handler
 - Manages the database schema with Flyway instead of Hibernate auto-DDL
 - Keeps development and production settings in separate profiles, with production secrets read from environment variables

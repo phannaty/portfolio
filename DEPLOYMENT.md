@@ -348,6 +348,14 @@ The script:
 
 Flyway applies new database migrations when the API starts. Restoring the previous version does not undo a migration, so back up the database first if you added one.
 
+### Turn on email alerts
+
+New contact messages can be emailed to you. Create a Gmail app password at https://myaccount.google.com/apppasswords, copy `deploy/set-mail-password.sh` to `/opt/stack/apps/portfolio/`, then run it there:
+
+```bash
+./set-mail-password.sh
+```
+
 ### Change the admin password
 Edit `ADMIN_PASSWORD` in `/opt/stack/apps/portfolio/.env`, then:
 ```bash

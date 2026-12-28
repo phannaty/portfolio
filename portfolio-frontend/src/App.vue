@@ -41,7 +41,7 @@
 
     <footer class="wrap pt-10 pb-28 sm:pb-8 flex flex-wrap justify-between gap-x-6 gap-y-2">
       <p>Phanna Ty, Phnom Penh, Cambodia</p>
-      <a href="https://github.com/phannaty/portfolio" target="_blank" rel="noopener" class="link">Source code on GitHub</a>
+      <a href="https://github.com/phannaty" target="_blank" rel="noopener" class="link">My GitHub profile</a>
     </footer>
 
     <!-- Phone navigation, within thumb reach -->
