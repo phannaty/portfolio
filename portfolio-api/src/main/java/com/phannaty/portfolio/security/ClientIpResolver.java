@@ -10,7 +10,7 @@ public final class ClientIpResolver {
 
     private ClientIpResolver() {}
 
-    // nginx sets X-Forwarded-For (see deploy/nginx.conf) — fall back to the socket address in dev.
+    // Caddy sets X-Forwarded-For (see deploy/Caddyfile) — fall back to the socket address in dev.
     public static String resolve(HttpServletRequest request) {
         String forwardedFor = request.getHeader("X-Forwarded-For");
         if (forwardedFor != null && !forwardedFor.isBlank()) {

@@ -13,7 +13,7 @@ I have worked mainly with Laravel for 10+ years. This is my first project in Jav
 | Database | H2 in memory for development, MySQL in production, Flyway migrations |
 | Testing | JUnit 5, MockMvc, Spring Security Test |
 | Frontend | Vue 3, Vite, Tailwind CSS |
-| Deployment | Nginx, systemd, GitLab CI |
+| Deployment | Docker Compose, Caddy (automatic HTTPS), Cloudflare |
 
 ## What it does
 

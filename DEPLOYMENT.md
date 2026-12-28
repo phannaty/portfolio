@@ -1,7 +1,7 @@
 # Portfolio — Full Setup Guide
 **From scratch to production**
 
-Stack: Java 17 · Spring Boot 3.5 · Vue 3 · Vite · Tailwind CSS v4 · MySQL · Nginx · Ubuntu
+Stack: Java 17 · Spring Boot 3.5 · Vue 3 · Vite · Tailwind CSS v4 · MySQL · Docker · Caddy · Ubuntu
 
 ---
 
@@ -14,9 +14,9 @@ Browser
 Cloudflare (DNS + SSL proxy)
   │
   ▼
-Nginx (Ubuntu VPS)
+Caddy (Docker, Ubuntu server)
   ├── /        → Vue 3 static files  (portfolio-frontend/dist/)
-  └── /api/    → Spring Boot         (localhost:8088)
+  └── /api/    → Spring Boot         (portfolio-api:8088)
                       │
                       ▼
                    MySQL (portfolio_db)
@@ -219,6 +219,7 @@ portfolio/
 │       ├── logo-icon.png           # Original logo
 │       └── logo-icon-light.png     # Light variant (used in nav + favicon)
 │
+├── deploy/                         # Caddy, Docker Compose and .env examples
 ├── deploy.sh                       # One-command production deploy
 └── DEPLOYMENT.md                   # This file
 ```
@@ -265,254 +266,116 @@ git push origin main
 
 ## Part 5 — Production Server Setup (One-time)
 
-### 4.1 Create a VPS
+Production runs in Docker on one Ubuntu server:
 
-DigitalOcean → Create Droplet:
-- **Image:** Ubuntu 22.04 LTS
-- **Size:** $6/month (1 vCPU · 1GB RAM)
-- **Auth:** SSH key
+| Container | Job |
+|---|---|
+| Caddy | HTTPS, static Vue files, and proxying `/api/` to the API |
+| `portfolio-api` | Runs the Spring Boot JAR on Java 17 |
+| MySQL 8 | Database |
 
-SSH in:
+Caddy and MySQL are shared with other apps, so they have their own Compose projects. The config files in this repo cover only the portfolio.
+
+### 5.1 Shared networks
 ```bash
-ssh root@YOUR_SERVER_IP
+docker network create proxy   # Caddy ↔ apps
+docker network create data    # apps ↔ MySQL
 ```
 
-### 4.2 Install server dependencies
-```bash
-apt update && apt upgrade -y
+Caddy must be on `proxy` and MySQL on `data`. Caddy also needs these folders mounted:
 
-# Java 17
-apt install -y openjdk-17-jdk
+| On the server | In the Caddy container |
+|---|---|
+| `/opt/stack/apps/www` | `/srv/www` |
+| Folder with the site files | `/etc/caddy/sites` |
 
-# Maven
-apt install -y maven
+The main Caddyfile loads every site with `import /etc/caddy/sites/*.caddy`.
 
-# Node.js 20
-curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
-apt install -y nodejs
-
-# MySQL
-apt install -y mysql-server
-mysql_secure_installation
-
-# Nginx + SSL
-apt install -y nginx certbot python3-certbot-nginx
-```
-
-### 4.3 Set up MySQL
-```bash
-mysql -u root -p
-```
+### 5.2 Create the database
 ```sql
 CREATE DATABASE portfolio_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'portfolio'@'localhost' IDENTIFIED BY 'YOUR_STRONG_PASSWORD';
-GRANT ALL PRIVILEGES ON portfolio_db.* TO 'portfolio'@'localhost';
-FLUSH PRIVILEGES;
-EXIT;
+CREATE USER 'portfolio'@'%' IDENTIFIED BY 'YOUR_STRONG_PASSWORD';
+GRANT ALL PRIVILEGES ON portfolio_db.* TO 'portfolio'@'%';
 ```
 
-### 4.4 Clone the repo on the server
+Don't publish the MySQL port. Only containers on the `data` network need it.
+
+### 5.3 Create the app folders
 ```bash
-cd /var/www
-git clone https://github.com/phannaty/portfolio.git phannaty-java-spring-boot
+mkdir -p /opt/stack/apps/portfolio /opt/stack/apps/www/phannaty/dist
 ```
 
-### 4.5 Create required directories
+Copy `deploy/compose.yml` and `deploy/.env.example` to `/opt/stack/apps/portfolio/`, then:
 ```bash
-mkdir -p /opt/portfolio
-mkdir -p /var/log/portfolio-api
+cd /opt/stack/apps/portfolio
+mv .env.example .env
+chmod 600 .env
+nano .env      # fill in the real values
+```
+
+Never commit the real `.env`.
+
+---
+
+## Part 6 — Domain and HTTPS (One-time)
+
+1. In Cloudflare, add A records for `phanna.info` and `www` pointing to the server, and set SSL/TLS mode to **Full (strict)**.
+2. Copy `deploy/Caddyfile` to the Caddy sites folder as `phanna.caddy`.
+3. Check the config, then reload without downtime:
+
+```bash
+docker exec CADDY_CONTAINER caddy validate --config /etc/caddy/Caddyfile
+docker exec CADDY_CONTAINER caddy reload --config /etc/caddy/Caddyfile
+```
+
+Caddy gets the certificates and renews them automatically, so certbot isn't needed.
+
+---
+
+## Part 7 — Deploy
+
+Run this from your own computer, for the first deployment and every later one:
+```bash
+SERVER=user@your-server ./deploy.sh
+```
+
+The script:
+1. Builds the backend and runs all tests
+2. Builds the frontend
+3. Uploads both to the server
+4. Restarts the API and waits until it is healthy
+5. Restores the previous API version if the new one fails to start
+
+Flyway applies new database migrations when the API starts. Restoring the previous version does not undo a migration, so back up the database first if you added one.
+
+### Change the admin password
+Edit `ADMIN_PASSWORD` in `/opt/stack/apps/portfolio/.env`, then:
+```bash
+docker compose up -d --force-recreate api
 ```
 
 ---
 
-## Part 6 — Configure systemd Service (One-time)
-
-Create `/etc/portfolio-api.env` for the secrets. Never commit this file:
-```bash
-install -m 600 /dev/null /etc/portfolio-api.env
-nano /etc/portfolio-api.env
-```
-```ini
-DB_USERNAME=portfolio
-DB_PASSWORD=YOUR_STRONG_PASSWORD
-JWT_SECRET=OUTPUT_OF_openssl_rand_-hex_32
-ADMIN_PASSWORD=OUTPUT_OF_openssl_rand_-hex_16
-```
-
-To change the admin password later, edit `ADMIN_PASSWORD` and restart the service.
-
-Create `/etc/systemd/system/portfolio-api.service`:
-```ini
-[Unit]
-Description=Portfolio Spring Boot API
-After=network.target mysql.service
-
-[Service]
-WorkingDirectory=/opt/portfolio
-ExecStart=/usr/bin/java -jar /opt/portfolio/portfolio-api.jar --spring.profiles.active=prod
-EnvironmentFile=/etc/portfolio-api.env
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Enable (but don't start yet):
-```bash
-systemctl daemon-reload
-systemctl enable portfolio-api
-```
-
----
-
-## Part 7 — Configure Nginx (One-time)
-
-Create `/etc/nginx/sites-available/portfolio`:
-```nginx
-server {
-    listen 80;
-    server_name phanna.info www.phanna.info;
-
-    root /var/www/phannaty-java-spring-boot/portfolio-frontend/dist;
-    index index.html;
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-
-    location /api/ {
-        proxy_pass http://localhost:8088/api/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-Enable and test:
-```bash
-ln -s /etc/nginx/sites-available/portfolio /etc/nginx/sites-enabled/
-nginx -t
-systemctl reload nginx
-```
-
----
-
-## Part 8 — SSL Certificate (One-time)
-
-Point your domain **A record** → `YOUR_SERVER_IP` and wait ~10 min, then:
+## Part 8 — Health Checks
 
 ```bash
-certbot --nginx -d phanna.info -d www.phanna.info
-```
+# On the server
+docker ps --filter name=portfolio-api
+docker logs -f portfolio-api
 
-Auto-renews every 90 days — no action needed.
-
----
-
-## Part 9 — First Deployment
-
-Run the deploy script (builds everything and starts the service):
-```bash
-chmod +x /var/www/phannaty-java-spring-boot/deploy.sh
-/var/www/phannaty-java-spring-boot/deploy.sh
-```
-
-Then start Spring Boot for the first time:
-```bash
-systemctl start portfolio-api
-systemctl status portfolio-api   # should show "active (running)"
-```
-
-Verify the site is live:
-```bash
-curl http://localhost:8088/api/v1/profile   # API direct
-curl https://phanna.info/api/v1/profile    # API through Nginx
-```
-
-Visit `https://phanna.info` in your browser.
-
----
-
-## Part 10 — Every Future Deployment
-
-**Local machine — push changes:**
-```bash
-git add .
-git commit -m "your update"
-git push origin main
-```
-
-**Server — deploy:**
-```bash
-/var/www/phannaty-java-spring-boot/deploy.sh
-```
-
----
-
-## Part 11 — deploy.sh (reference)
-
-```bash
-#!/bin/bash
-set -e
-
-echo "==> Pulling latest from GitHub..."
-cd /var/www/phannaty-java-spring-boot
-git fetch origin
-git reset --hard origin/main
-
-echo "==> Building frontend..."
-cd portfolio-frontend
-npm install
-npx vite build
-
-echo "==> Building backend..."
-cd ../portfolio-api
-./mvnw clean package -DskipTests
-cp target/*.jar /opt/portfolio/portfolio-api.jar
-
-echo "==> Restarting Spring Boot..."
-systemctl restart portfolio-api
-
-echo "==> Done. Site is live."
-```
-
----
-
-## Part 12 — Health Checks
-
-```bash
-# Spring Boot status
-systemctl status portfolio-api
-
-# Live Spring Boot logs
-journalctl -u portfolio-api -f
-
-# Test API directly
-curl http://localhost:8088/api/v1/profile
-
-# Test API through Nginx
+# From anywhere
 curl https://phanna.info/api/v1/profile
-
-# Nginx error logs
-tail -50 /var/log/nginx/error.log
 ```
 
 ---
 
-## Part 13 — Troubleshooting
+## Part 9 — Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `403 Forbidden` | Nginx root path wrong or `dist/` missing | Check Nginx `root` directive; rebuild frontend |
-| `502 Bad Gateway` | Spring Boot not running | `systemctl status portfolio-api` + `journalctl -u portfolio-api -f` |
-| Spring Boot crash loop | Wrong DB credentials or JWT secret | Check the values in `/etc/portfolio-api.env` |
-| `217/USER` systemd error | Invalid `User=` in service file | Remove `User=` line from the service file |
-| `git pull` merge conflict | Server has uncommitted local changes | `git reset --hard origin/main` then pull |
-| `npm run build` TS errors | TypeScript type-check failing on server | Use `npx vite build` instead |
-| `npm ci` error | `package-lock.json` out of sync | Use `npm install` instead |
-| `Permission denied` on deploy.sh | Missing execute bit | `chmod +x deploy.sh` |
-| API 404 on production | Wrong Nginx proxy path | Ensure `location /api/` block proxies to `localhost:8088` |
-| Data not showing | Spring Boot seeder skipped | DB already has data — add via `/admin` or reset DB |
+| `502 Bad Gateway` | API not running, or not on the `proxy` network | `docker logs portfolio-api` |
+| API keeps restarting | Wrong database details or a missing value in `.env` | Check `.env` against `deploy/.env.example` |
+| `403 Invalid CORS request` | Domain not allowed by the API | Add it to `CORS_ALLOWED_ORIGINS` in `.env` and re-create the container |
+| Cloudflare error `525` | Caddy has no certificate for the domain yet | Check the site file is loaded, then read the Caddy logs |
+| `.env` change has no effect | A plain restart doesn't reload `.env` | `docker compose up -d --force-recreate api` |
+| Content changes in `DataSeeder.java` don't show | The seeder only fills an empty database | Edit the data in `/admin` or in MySQL |

@@ -1,38 +1,53 @@
 #!/bin/bash
-set -e
+# Builds and tests on this computer, then deploys to the server over SSH.
+# Usage: SERVER=user@your-server ./deploy.sh
+set -euo pipefail
 
-# Set these in your server environment or .env file on the server
-# CF_ZONE_ID and CF_API_TOKEN from Cloudflare dashboard → API Tokens
-CF_ZONE_ID="${CF_ZONE_ID:-}"
-CF_API_TOKEN="${CF_API_TOKEN:-}"
+: "${SERVER:?Usage: SERVER=user@your-server ./deploy.sh}"
+APP_DIR="${APP_DIR:-/opt/stack/apps/portfolio}"
+WWW_DIR="${WWW_DIR:-/opt/stack/apps/www/phannaty/dist}"
+cd "$(dirname "$0")"
 
-echo "==> Pulling latest from GitHub..."
-cd /var/www/phannaty-java-spring-boot
-git fetch origin
-git reset --hard origin/main
+echo "==> Building and testing the backend..."
+(cd portfolio-api && ./mvnw -q clean package)
 
-echo "==> Building frontend..."
-cd portfolio-frontend
-npm install
-npx vite build
+echo "==> Building the frontend..."
+(cd portfolio-frontend && npm ci --no-audit --no-fund && npm run build)
 
-echo "==> Building backend..."
-cd ../portfolio-api
-./mvnw clean package -DskipTests
-cp target/*.jar /opt/portfolio/portfolio-api.jar
+echo "==> Uploading..."
+scp -q portfolio-api/target/portfolio-api-*.jar "$SERVER:$APP_DIR/app.jar.new"
+# index.html goes last, so it never points to files that aren't there yet
+rsync -a --exclude index.html portfolio-frontend/dist/ "$SERVER:$WWW_DIR/"
+rsync -a portfolio-frontend/dist/index.html "$SERVER:$WWW_DIR/index.html"
 
-echo "==> Restarting Spring Boot..."
-systemctl restart portfolio-api
+echo "==> Restarting the API..."
+ssh "$SERVER" "bash -s -- '$APP_DIR'" <<'REMOTE'
+set -euo pipefail
+cd "$1"
 
-echo "==> Reloading nginx..."
-systemctl reload nginx
+start_api() {
+  docker compose up -d --force-recreate api
+  for _ in $(seq 1 45); do
+    [ "$(docker inspect portfolio-api --format '{{.State.Health.Status}}')" = healthy ] && return 0
+    sleep 2
+  done
+  return 1
+}
 
-if [ -n "$CF_ZONE_ID" ] && [ -n "$CF_API_TOKEN" ]; then
-  echo "==> Purging Cloudflare cache..."
-  curl -s -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
-    -H "Authorization: Bearer ${CF_API_TOKEN}" \
-    -H "Content-Type: application/json" \
-    -d '{"purge_everything":true}' | grep -o '"success":[a-z]*'
+[ -f app.jar ] && cp -p app.jar app.jar.previous
+chmod 644 app.jar.new
+mv app.jar.new app.jar
+
+if ! start_api; then
+  echo "The new version did not become healthy."
+  docker logs --tail 40 portfolio-api
+  if [ -f app.jar.previous ]; then
+    echo "Restoring the previous version..."
+    cp -p app.jar.previous app.jar
+    start_api
+  fi
+  exit 1
 fi
+REMOTE
 
-echo "==> Done. Site is live."
+echo "==> Done."

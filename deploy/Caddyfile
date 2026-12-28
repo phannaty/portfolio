@@ -1,0 +1,26 @@
+# Site config for Caddy. HTTPS certificates are issued and renewed automatically.
+
+phanna.info {
+	encode zstd gzip
+
+	# Spring Boot API
+	handle /api/* {
+		reverse_proxy portfolio-api:8088
+	}
+
+	# Vue app: unknown paths fall back to index.html for Vue Router
+	handle {
+		root * /srv/www/phannaty/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+www.phanna.info {
+	redir https://phanna.info{uri} permanent
+}
+
+# Old domain
+phannaty.com, www.phannaty.com {
+	redir https://phanna.info{uri} permanent
+}

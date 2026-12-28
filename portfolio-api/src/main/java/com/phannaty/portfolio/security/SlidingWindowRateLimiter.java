@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * (client IP, username, etc).
  *
  * Single-instance only — fine for this app's deployment (one Spring Boot
- * process behind nginx). If this ever runs multiple instances, move the
+ * process behind Caddy). If this ever runs multiple instances, move the
  * counters to Redis instead.
  *
  * Not a Spring bean itself — wrap it in a @Component per use case (see

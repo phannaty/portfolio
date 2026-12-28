@@ -1,0 +1,22 @@
+# Runs the Spring Boot JAR. Caddy and MySQL run in their own containers and are
+# reached over the shared "proxy" and "data" networks.
+name: portfolio
+services:
+  api:
+    image: eclipse-temurin:17-jre
+    container_name: portfolio-api
+    restart: unless-stopped
+    user: "10001:10001"
+    working_dir: /app
+    command: ["java", "-Xms64m", "-Xmx256m", "-jar", "/app/app.jar", "--spring.profiles.active=prod"]
+    env_file: [.env]
+    volumes: ["./app.jar:/app/app.jar:ro"]
+    networks: [proxy, data]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8088' || exit 1"]
+      interval: 20s
+      start_period: 90s
+networks:
+  proxy: {external: true}
+  data: {external: true}
