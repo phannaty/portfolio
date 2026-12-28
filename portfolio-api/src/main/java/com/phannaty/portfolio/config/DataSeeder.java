@@ -105,7 +105,7 @@ public class DataSeeder implements ApplicationRunner {
                 .company("HH Bank (Cambodia) Plc.")
                 .role("Web Development Manager")
                 .periodStart("September 2022")
-                .periodEnd("June 2026")
+                .periodEnd("August 2026")
                 .current(false)
                 .sortOrder(1)
                 .responsibilities(List.of(
@@ -163,7 +163,7 @@ public class DataSeeder implements ApplicationRunner {
                 .name("HH Bank Staff Portal")
                 .url(null)
                 .role("Architect & Lead Developer")
-                .period("2022 – June 2026")
+                .period("2022 – August 2026")
                 .sortOrder(2)
                 .stack(List.of("Laravel", "Vue.js", "Inertia.js", "Core Banking APIs", "2FA / RBAC"))
                 .highlights(List.of(
@@ -179,7 +179,7 @@ public class DataSeeder implements ApplicationRunner {
                 .name("HH Bank Website")
                 .url("hhbank.com.kh")
                 .role("Architect & Lead Developer")
-                .period("2022 – June 2026")
+                .period("2022 – August 2026")
                 .sortOrder(3)
                 .stack(List.of("Laravel", "Vue.js", "Inertia.js", "Multi-Portal CMS"))
                 .highlights(List.of(
