@@ -17,15 +17,15 @@
       </div>
 
       <!-- Tab switcher -->
-      <div class="flex gap-6 border-b border-navy/15 mb-8">
+      <div class="glass-bar w-fit p-1.5 flex gap-1 mb-8">
         <button
           v-for="tab in tabs"
           :key="tab.key"
           @click="activeTab = tab.key"
-          class="py-2 -mb-px border-b-[3px] font-semibold transition-colors"
+          class="px-5 py-2 rounded-full font-semibold transition-colors"
           :class="activeTab === tab.key
-            ? 'border-accent'
-            : 'border-transparent hover:border-navy/30'"
+            ? 'bg-navy text-white'
+            : 'hover:bg-white/70'"
         >
           {{ tab.label }}
         </button>
@@ -48,7 +48,7 @@
           <div
             v-for="exp in experiences"
             :key="exp.id"
-            class="bg-white border border-navy/15 rounded-xl p-5 flex flex-wrap items-start justify-between gap-4"
+            class="glass p-6 flex flex-wrap items-start justify-between gap-4"
           >
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
@@ -83,7 +83,7 @@
           <div
             v-for="proj in projects"
             :key="proj.id"
-            class="bg-white border border-navy/15 rounded-xl p-5 flex flex-wrap items-start justify-between gap-4"
+            class="glass p-6 flex flex-wrap items-start justify-between gap-4"
           >
             <div>
               <p class="font-semibold">{{ proj.name }}</p>
@@ -93,7 +93,7 @@
                 <span
                   v-for="t in proj.stack"
                   :key="t"
-                  class="px-2 py-0.5 bg-paper rounded text-sm"
+                  class="chip text-sm"
                 >{{ t }}</span>
               </div>
             </div>
@@ -107,11 +107,11 @@
     <!-- ─── Experience Form Modal ──────────────────────────────────── -->
     <div
       v-if="modal.open"
-      class="fixed inset-0 bg-navy/60 flex items-center justify-center z-50 px-5"
+      class="fixed inset-0 bg-navy/45 backdrop-blur-sm flex items-center justify-center z-50 px-5"
       role="dialog" aria-modal="true"
       @click.self="modal.open = false"
     >
-      <div class="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="bg-white/90 border border-white rounded-[1.75rem] shadow-2xl p-6 sm:p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto">
         <h2 class="text-2xl mb-6">{{ modal.editing ? 'Edit Experience' : 'Add Experience' }}</h2>
 
         <div class="space-y-4">
@@ -175,11 +175,11 @@
     <!-- ─── Delete Confirmation Modal ────────────────────────────── -->
     <div
       v-if="deleteConfirm.open"
-      class="fixed inset-0 bg-navy/60 flex items-center justify-center z-50 px-5"
+      class="fixed inset-0 bg-navy/45 backdrop-blur-sm flex items-center justify-center z-50 px-5"
       role="dialog" aria-modal="true"
       @click.self="deleteConfirm.open = false"
     >
-      <div class="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-sm text-center">
+      <div class="bg-white/90 border border-white rounded-[1.75rem] shadow-2xl p-6 sm:p-8 w-full max-w-sm text-center">
         <p class="font-title font-bold text-xl mb-2">Delete this item?</p>
         <p class="mb-8">This action cannot be undone.</p>
         <div class="flex gap-3">

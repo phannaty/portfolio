@@ -4,9 +4,9 @@
     <p class="page-intro">10+ years building software for banking, e-commerce and small businesses.</p>
 
     <LoadState :loading="loading" :failed="failed">
-      <ol class="mt-12 divide-y divide-navy/15 border-t border-navy/15">
-        <li v-for="exp in experiences" :key="exp.id" class="py-10 grid md:grid-cols-[19rem_1fr] gap-x-10 gap-y-5">
-          <div class="md:sticky md:top-24 self-start">
+      <ol class="mt-10 grid gap-5">
+        <li v-for="exp in experiences" :key="exp.id" class="glass p-7 sm:p-10 grid md:grid-cols-[17rem_1fr] gap-x-10 gap-y-6">
+          <div class="md:sticky md:top-28 self-start">
             <h2 class="text-2xl">{{ exp.role }}</h2>
             <p class="mt-2 font-semibold">{{ exp.company }}</p>
             <p>{{ exp.periodStart }} to {{ exp.current ? 'now' : exp.periodEnd }}</p>

@@ -1,5 +1,6 @@
 <template>
   <div class="page !max-w-md">
+    <div class="glass p-7 sm:p-9">
     <h1 class="text-3xl">Admin sign in</h1>
 
     <p v-if="error" role="alert" class="field-error mt-6">{{ error }}</p>
@@ -19,6 +20,7 @@
     </form>
 
     <RouterLink to="/" class="mt-8 inline-block link">Back to portfolio</RouterLink>
+    </div>
   </div>
 </template>
 

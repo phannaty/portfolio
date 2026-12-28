@@ -4,12 +4,12 @@
     <p class="page-intro">The tools I use to build, ship and maintain software.</p>
 
     <LoadState :loading="loading" :failed="failed">
-      <dl class="mt-12 divide-y divide-navy/15 border-t border-navy/15">
-        <div v-for="category in skills" :key="category.id" class="py-7 grid md:grid-cols-[19rem_1fr] gap-x-10 gap-y-3">
-          <dt class="font-title font-bold text-xl">{{ category.name }}</dt>
+      <dl class="mt-10 flex flex-wrap gap-5">
+        <div v-for="category in skills" :key="category.id" class="glass p-7 flex-[1_1_19rem]">
+          <dt class="font-title font-bold text-2xl">{{ category.name }}</dt>
           <dd>
-            <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 text-lg">
-              <li v-for="item in category.items" :key="item">{{ item }}</li>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              <li v-for="item in category.items" :key="item" class="chip">{{ item }}</li>
             </ul>
           </dd>
         </div>

@@ -4,8 +4,8 @@
     <p class="page-intro">Products and platforms I built or helped build, and my part in each one.</p>
 
     <LoadState :loading="loading" :failed="failed">
-      <ul class="mt-12 divide-y divide-navy/15 border-t border-navy/15">
-        <li v-for="project in projects" :key="project.id" class="py-10 grid md:grid-cols-[19rem_1fr] gap-x-10 gap-y-5">
+      <ul class="mt-10 grid gap-5">
+        <li v-for="project in projects" :key="project.id" class="glass p-7 sm:p-10 grid md:grid-cols-[17rem_1fr] gap-x-10 gap-y-6">
           <div class="self-start">
             <h2 class="text-2xl">{{ project.name }}</h2>
             <p class="mt-2 font-semibold">{{ project.role }}</p>
@@ -20,7 +20,9 @@
             <ul class="bullets">
               <li v-for="item in project.highlights" :key="item">{{ item }}</li>
             </ul>
-            <p class="mt-5 max-w-2xl"><span class="font-semibold">Built with:</span> {{ project.stack.join(', ') }}</p>
+            <ul aria-label="Built with" class="mt-6 flex flex-wrap gap-2">
+              <li v-for="tool in project.stack" :key="tool" class="chip">{{ tool }}</li>
+            </ul>
           </div>
         </li>
       </ul>

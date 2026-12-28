@@ -1,5 +1,5 @@
 <template>
-  <div class="page grid md:grid-cols-[1fr_1.2fr] gap-12 md:gap-16 items-start">
+  <div class="page grid md:grid-cols-[1fr_1.2fr] gap-10 md:gap-14 items-start">
     <div>
       <h1 class="page-title">Let's talk</h1>
       <p class="page-intro">
@@ -7,8 +7,8 @@
         reply within 24 hours.
       </p>
       <dl class="mt-10 grid gap-6">
-        <div v-for="item in contactItems" :key="item.label" class="flex items-start gap-4">
-          <HugeiconsIcon :icon="item.icon" :size="24" class="text-accent shrink-0 mt-0.5" />
+        <div v-for="item in contactItems" :key="item.label" class="flex items-center gap-4">
+          <span class="icon-tile"><HugeiconsIcon :icon="item.icon" :size="22" /></span>
           <div>
             <dt class="font-semibold">{{ item.label }}</dt>
             <dd class="text-lg">
@@ -20,7 +20,7 @@
       </dl>
     </div>
 
-    <div class="bg-white border border-navy/15 rounded-2xl p-6 sm:p-9">
+    <div class="glass p-6 sm:p-9">
       <div v-if="success" role="status">
         <h2 class="text-2xl">Message sent</h2>
         <p class="mt-3 mb-7">{{ success }}</p>
