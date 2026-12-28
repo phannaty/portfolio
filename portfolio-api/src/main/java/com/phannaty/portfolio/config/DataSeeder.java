@@ -109,10 +109,10 @@ public class DataSeeder implements ApplicationRunner {
                 .current(false)
                 .sortOrder(1)
                 .responsibilities(List.of(
-                    "Lead the UX/UI and development of secure, scalable applications across web and mobile platforms to support both internal operations and customer-facing banking services.",
+                    "Led the UX/UI and development of secure, scalable applications across web and mobile platforms to support both internal operations and customer-facing banking services.",
                     "Architected and developed the HH BANK Staff Portal, modernizing internal workflows with a comprehensive e-leave system and seamless inter-departmental communication tools.",
-                    "Spearhead the technical roadmap for the Staff Portal, orchestrating the rollout of critical security and usability features, including 2-Factor Authentication (2FA) and comprehensive UI enhancements.",
-                    "Serve as a critical recovery team member during BCP activations, ensuring uninterrupted operational resilience and rapid system recovery for core banking functions.",
+                    "Spearheaded the technical roadmap for the Staff Portal, orchestrating the rollout of critical security and usability features, including 2-Factor Authentication (2FA) and comprehensive UI enhancements.",
+                    "Served as a critical recovery team member during BCP activations, ensuring uninterrupted operational resilience and rapid system recovery for core banking functions.",
                     "Integrated core banking APIs to facilitate real-time account and transaction data synchronization across all internal and external digital applications.",
                     "Implemented precise Role-Based Access Control (RBAC) across departmental portals, streamlining HR applicant tracking and automating Treasury exchange rate updates using the NBC format.",
                     "Built cross-platform internal mobile tools using Flutter, integrating secure authentication for seamless data sync with core systems for staff on the go.",

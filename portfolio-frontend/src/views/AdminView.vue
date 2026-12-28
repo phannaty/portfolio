@@ -1,31 +1,31 @@
 <template>
-  <div class="min-h-screen bg-[#031b4e] text-white">
-    <div class="max-w-5xl mx-auto px-6 py-16">
+  <div>
+    <div class="page">
 
       <!-- Header -->
-      <div class="flex items-center justify-between mb-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
         <div>
-          <h1 class="text-3xl font-bold">Admin Dashboard</h1>
-          <p class="text-gray-500 text-sm mt-1">Manage your portfolio content</p>
+          <h1 class="text-3xl sm:text-4xl">Admin dashboard</h1>
+          <p class="mt-1">Manage your portfolio content</p>
         </div>
         <button
           @click="logout"
-          class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors border border-gray-800 hover:border-gray-600 rounded-lg px-4 py-2"
+          class="btn-quiet"
         >
           <HugeiconsIcon :icon="Logout01Icon" :size="15" /> Sign out
         </button>
       </div>
 
       <!-- Tab switcher -->
-      <div class="flex gap-1 bg-gray-900 border border-gray-800 rounded-xl p-1 mb-8 w-fit">
+      <div class="flex gap-6 border-b border-navy/15 mb-8">
         <button
           v-for="tab in tabs"
           :key="tab.key"
           @click="activeTab = tab.key"
-          class="px-5 py-2 rounded-lg text-sm font-medium transition-colors"
+          class="py-2 -mb-px border-b-[3px] font-semibold transition-colors"
           :class="activeTab === tab.key
-            ? 'bg-blue-600 text-white'
-            : 'text-gray-400 hover:text-white'"
+            ? 'border-accent'
+            : 'border-transparent hover:border-navy/30'"
         >
           {{ tab.label }}
         </button>
@@ -34,35 +34,35 @@
       <!-- ─── Experiences Tab ─────────────────────────────────────────── -->
       <div v-if="activeTab === 'experiences'">
         <div class="flex items-center justify-between mb-6">
-          <h2 class="text-lg font-semibold">Experiences</h2>
-          <button @click="openCreate" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+          <h2 class="text-2xl">Experiences</h2>
+          <button @click="openCreate" class="btn-navy">
             <HugeiconsIcon :icon="Add01Icon" :size="15" /> Add experience
           </button>
         </div>
 
         <div v-if="expLoading" class="flex justify-center py-12">
-          <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-blue-500"></div>
+          <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-navy"></div>
         </div>
 
         <div v-else class="space-y-3">
           <div
             v-for="exp in experiences"
             :key="exp.id"
-            class="bg-gray-900 border border-gray-800 rounded-xl p-5 flex items-start justify-between gap-4"
+            class="bg-white border border-navy/15 rounded-xl p-5 flex flex-wrap items-start justify-between gap-4"
           >
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-semibold">{{ exp.role }}</span>
-                <span v-if="exp.current" class="px-2 py-0.5 bg-green-900/40 text-green-400 border border-green-700 rounded-full text-xs">
+                <span v-if="exp.current" class="px-2 py-0.5 border border-navy rounded-full text-sm">
                   Current
                 </span>
               </div>
-              <p class="text-blue-400 text-sm">{{ exp.company }}</p>
-              <p class="text-gray-500 text-xs mt-1 font-mono">{{ exp.periodStart }} — {{ exp.periodEnd }}</p>
+              <p class="">{{ exp.company }}</p>
+              <p class="text-sm mt-1">{{ exp.periodStart }} — {{ exp.periodEnd }}</p>
             </div>
             <div class="flex gap-2 shrink-0">
-              <button @click="openEdit(exp)" class="border border-gray-700 hover:border-gray-500 text-gray-400 hover:text-white text-sm px-4 py-2 rounded-lg transition-colors">Edit</button>
-              <button @click="confirmDelete(exp.id, 'experience')" class="border border-red-800 hover:border-red-600 text-red-500 hover:text-red-400 text-sm px-3 py-1.5 rounded-lg transition-colors">Delete</button>
+              <button @click="openEdit(exp)" class="btn-quiet">Edit</button>
+              <button @click="confirmDelete(exp.id, 'experience')" class="btn-quiet !border-error text-error hover:!bg-error hover:!text-white">Delete</button>
             </div>
           </div>
         </div>
@@ -71,33 +71,33 @@
       <!-- ─── Projects Tab ───────────────────────────────────────────── -->
       <div v-if="activeTab === 'projects'">
         <div class="flex items-center justify-between mb-6">
-          <h2 class="text-lg font-semibold">Projects</h2>
-          <p class="text-gray-500 text-sm">Edit seeded data via the API directly for now.</p>
+          <h2 class="text-2xl">Projects</h2>
+          <p class="text-sm">Edit seeded data via the API directly for now.</p>
         </div>
 
         <div v-if="projLoading" class="flex justify-center py-12">
-          <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-blue-500"></div>
+          <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-navy"></div>
         </div>
 
         <div v-else class="space-y-3">
           <div
             v-for="proj in projects"
             :key="proj.id"
-            class="bg-gray-900 border border-gray-800 rounded-xl p-5 flex items-start justify-between gap-4"
+            class="bg-white border border-navy/15 rounded-xl p-5 flex flex-wrap items-start justify-between gap-4"
           >
             <div>
               <p class="font-semibold">{{ proj.name }}</p>
-              <p class="text-blue-400 text-sm">{{ proj.role }}</p>
-              <p class="text-gray-500 text-xs mt-1 font-mono">{{ proj.period }}</p>
+              <p class="">{{ proj.role }}</p>
+              <p class="text-sm mt-1">{{ proj.period }}</p>
               <div class="flex flex-wrap gap-1 mt-2">
                 <span
                   v-for="t in proj.stack"
                   :key="t"
-                  class="px-2 py-0.5 bg-gray-800 text-gray-400 rounded text-xs font-mono"
+                  class="px-2 py-0.5 bg-paper rounded text-sm"
                 >{{ t }}</span>
               </div>
             </div>
-            <button @click="confirmDelete(proj.id, 'project')" class="border border-red-800 hover:border-red-600 text-red-500 hover:text-red-400 text-sm px-3 py-1.5 rounded-lg transition-colors shrink-0">Delete</button>
+            <button @click="confirmDelete(proj.id, 'project')" class="btn-quiet !border-error text-error hover:!bg-error hover:!text-white">Delete</button>
           </div>
         </div>
       </div>
@@ -107,29 +107,30 @@
     <!-- ─── Experience Form Modal ──────────────────────────────────── -->
     <div
       v-if="modal.open"
-      class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 px-6"
+      class="fixed inset-0 bg-navy/60 flex items-center justify-center z-50 px-5"
+      role="dialog" aria-modal="true"
       @click.self="modal.open = false"
     >
-      <div class="bg-gray-900 border border-gray-700 rounded-2xl p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto">
-        <h2 class="text-xl font-bold mb-6">{{ modal.editing ? 'Edit Experience' : 'Add Experience' }}</h2>
+      <div class="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <h2 class="text-2xl mb-6">{{ modal.editing ? 'Edit Experience' : 'Add Experience' }}</h2>
 
         <div class="space-y-4">
           <div>
-            <label class="block text-sm text-gray-400 mb-1.5">Company</label>
-            <input v-model="modal.form.company" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 outline-none focus:border-blue-600 transition-colors text-sm" placeholder="Company name" />
+            <label for="exp-1" class="label">Company</label>
+            <input id="exp-1" v-model="modal.form.company" class="field" placeholder="Company name" />
           </div>
           <div>
-            <label class="block text-sm text-gray-400 mb-1.5">Role</label>
-            <input v-model="modal.form.role" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 outline-none focus:border-blue-600 transition-colors text-sm" placeholder="Job title" />
+            <label for="exp-2" class="label">Role</label>
+            <input id="exp-2" v-model="modal.form.role" class="field" placeholder="Job title" />
           </div>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm text-gray-400 mb-1.5">Period Start</label>
-              <input v-model="modal.form.periodStart" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 outline-none focus:border-blue-600 transition-colors text-sm" placeholder="January 2022" />
+              <label for="exp-3" class="label">Period Start</label>
+              <input id="exp-3" v-model="modal.form.periodStart" class="field" placeholder="January 2022" />
             </div>
             <div>
-              <label class="block text-sm text-gray-400 mb-1.5">Period End</label>
-              <input v-model="modal.form.periodEnd" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 outline-none focus:border-blue-600 transition-colors text-sm" placeholder="Present" />
+              <label for="exp-4" class="label">Period End</label>
+              <input id="exp-4" v-model="modal.form.periodEnd" class="field" placeholder="Present" />
             </div>
           </div>
           <div class="flex items-center gap-3">
@@ -137,37 +138,36 @@
               id="is-current"
               v-model="modal.form.current"
               type="checkbox"
-              class="w-4 h-4 accent-blue-600"
+              class="w-4 h-4 accent-accent"
             />
-            <label for="is-current" class="text-sm text-gray-300">Current position</label>
+            <label for="is-current" >Current position</label>
           </div>
           <div>
-            <label class="block text-sm text-gray-400 mb-1.5">Sort Order</label>
-            <input v-model.number="modal.form.sortOrder" type="number" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 outline-none focus:border-blue-600 transition-colors text-sm" placeholder="1" />
+            <label for="exp-5" class="label">Sort Order</label>
+            <input id="exp-5" v-model.number="modal.form.sortOrder" type="number" class="field" placeholder="1" />
           </div>
           <div>
-            <label class="block text-sm text-gray-400 mb-1.5">Responsibilities <span class="text-gray-600">(one per line)</span></label>
-            <textarea
-              v-model="modal.responsibilitiesText"
+            <label for="exp-6" class="label">Responsibilities <span class="font-normal">(one per line)</span></label>
+            <textarea id="exp-6" v-model="modal.responsibilitiesText"
               rows="6"
-              class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-600 outline-none focus:border-blue-600 transition-colors text-sm resize-none"
+              class="field"
               placeholder="Lead development team&#10;Build REST APIs&#10;..."
             />
           </div>
         </div>
 
         <!-- Form error -->
-        <p v-if="modal.error" class="text-red-400 text-sm mt-4">{{ modal.error }}</p>
+        <p v-if="modal.error" class="field-error mt-4">{{ modal.error }}</p>
 
         <div class="flex gap-3 mt-6">
           <button
             @click="saveExperience"
             :disabled="modal.saving"
-            class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50"
+            class="flex-1 btn-navy"
           >
             {{ modal.saving ? 'Saving…' : (modal.editing ? 'Save changes' : 'Create') }}
           </button>
-          <button @click="modal.open = false" class="border border-gray-700 hover:border-gray-500 text-gray-400 hover:text-white text-sm px-6 py-2 rounded-lg transition-colors">Cancel</button>
+          <button @click="modal.open = false" class="btn-quiet">Cancel</button>
         </div>
       </div>
     </div>
@@ -175,21 +175,22 @@
     <!-- ─── Delete Confirmation Modal ────────────────────────────── -->
     <div
       v-if="deleteConfirm.open"
-      class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 px-6"
+      class="fixed inset-0 bg-navy/60 flex items-center justify-center z-50 px-5"
+      role="dialog" aria-modal="true"
       @click.self="deleteConfirm.open = false"
     >
-      <div class="bg-gray-900 border border-gray-700 rounded-2xl p-8 w-full max-w-sm text-center">
-        <p class="text-lg font-semibold mb-2">Delete this item?</p>
-        <p class="text-gray-400 text-sm mb-8">This action cannot be undone.</p>
+      <div class="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-sm text-center">
+        <p class="font-title font-bold text-xl mb-2">Delete this item?</p>
+        <p class="mb-8">This action cannot be undone.</p>
         <div class="flex gap-3">
           <button
             @click="executeDelete"
             :disabled="deleteConfirm.deleting"
-            class="flex-1 bg-red-700 hover:bg-red-600 disabled:opacity-50 text-white rounded-lg py-2.5 font-medium transition-colors"
+            class="flex-1 btn-navy !bg-error !border-error"
           >
             {{ deleteConfirm.deleting ? 'Deleting…' : 'Yes, delete' }}
           </button>
-          <button @click="deleteConfirm.open = false" class="flex-1 border border-gray-700 hover:border-gray-500 text-gray-400 hover:text-white text-sm px-4 py-2 rounded-lg transition-colors">Cancel</button>
+          <button @click="deleteConfirm.open = false" class="flex-1 btn-quiet">Cancel</button>
         </div>
       </div>
     </div>

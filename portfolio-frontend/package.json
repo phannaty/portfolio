@@ -11,6 +11,8 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@fontsource/kantumruy-pro": "^6.0.0",
+    "@fontsource/noto-sans-khmer": "^6.0.0",
     "@hugeicons/core-free-icons": "^4.2.0",
     "@hugeicons/vue": "^1.0.5",
     "axios": "^1.18.0",
