@@ -30,7 +30,7 @@ public class CorsConfig {
 
         // Which frontend domains can call this API
         // Dev: http://localhost:5173 (Vite default port)
-        // Prod: your real domain e.g. https://phannaty.com
+        // Prod: your real domain e.g. https://phanna.info
         config.setAllowedOrigins(allowedOrigins);
 
         // Which HTTP methods are allowed

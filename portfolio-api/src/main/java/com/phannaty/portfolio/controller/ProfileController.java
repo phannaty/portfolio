@@ -37,7 +37,7 @@ public class ProfileController {
                          "automation solutions across banking, e-commerce, and SME sectors.")
                 .email("phanna.ty@hotmail.com")
                 .phone("098889007")
-                .website("phannaty.com")
+                .website("phanna.info")
                 .location("Phnom Penh, Cambodia")
                 .openToWork(List.of(
                         "Fintech",

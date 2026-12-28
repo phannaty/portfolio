@@ -6,10 +6,10 @@ set -e
 CF_ZONE_ID="${CF_ZONE_ID:-}"
 CF_API_TOKEN="${CF_API_TOKEN:-}"
 
-echo "==> Pulling latest from GitLab..."
+echo "==> Pulling latest from GitHub..."
 cd /var/www/phannaty-java-spring-boot
 git fetch origin
-git reset --hard origin/master
+git reset --hard origin/main
 
 echo "==> Building frontend..."
 cd portfolio-frontend

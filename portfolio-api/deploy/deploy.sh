@@ -29,4 +29,4 @@ ssh "$SERVER" "sudo systemctl restart portfolio-api && sudo systemctl status por
 echo "Deploy complete. Checking health..."
 # Give the service 5 seconds to start, then check health
 sleep 5
-curl -sf "https://api.phannaty.com/actuator/health" && echo "API is healthy."
+curl -sf "https://api.phanna.info/actuator/health" && echo "API is healthy."

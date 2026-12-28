@@ -134,8 +134,8 @@ git --version
 
 ### 2.1 Clone the repo
 ```bash
-git clone https://gitlab.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/phannaty/portfolio.git
+cd portfolio
 ```
 
 ### 2.2 Run the backend (Spring Boot)
@@ -228,7 +228,7 @@ portfolio/
 The `DataSeeder` seeds an admin user on every startup (H2 resets on restart):
 - URL: `http://localhost:5173/login`
 - Username: `admin`
-- Password: `REDACTED`
+- Password: printed in the backend startup log (random on each start), or set your own with `ADMIN_PASSWORD=... ./mvnw spring-boot:run`
 
 ---
 
@@ -258,7 +258,7 @@ Flyway runs it automatically on next Spring Boot startup.
 ```bash
 git add .
 git commit -m "describe your change"
-git push origin master
+git push origin main
 ```
 
 ---
@@ -314,7 +314,7 @@ EXIT;
 ### 4.4 Clone the repo on the server
 ```bash
 cd /var/www
-git clone https://gitlab.com/YOUR_USERNAME/YOUR_REPO.git phannaty-java-spring-boot
+git clone https://github.com/phannaty/portfolio.git phannaty-java-spring-boot
 ```
 
 ### 4.5 Create required directories
@@ -327,11 +327,19 @@ mkdir -p /var/log/portfolio-api
 
 ## Part 6 — Configure systemd Service (One-time)
 
-Generate a secure JWT secret:
+Create `/etc/portfolio-api.env` for the secrets. Never commit this file:
 ```bash
-openssl rand -hex 32
-# Copy the output — you'll use it below
+install -m 600 /dev/null /etc/portfolio-api.env
+nano /etc/portfolio-api.env
 ```
+```ini
+DB_USERNAME=portfolio
+DB_PASSWORD=YOUR_STRONG_PASSWORD
+JWT_SECRET=OUTPUT_OF_openssl_rand_-hex_32
+ADMIN_PASSWORD=OUTPUT_OF_openssl_rand_-hex_16
+```
+
+To change the admin password later, edit `ADMIN_PASSWORD` and restart the service.
 
 Create `/etc/systemd/system/portfolio-api.service`:
 ```ini
@@ -342,9 +350,7 @@ After=network.target mysql.service
 [Service]
 WorkingDirectory=/opt/portfolio
 ExecStart=/usr/bin/java -jar /opt/portfolio/portfolio-api.jar --spring.profiles.active=prod
-Environment="DB_USERNAME=portfolio"
-Environment="DB_PASSWORD=YOUR_STRONG_PASSWORD"
-Environment="JWT_SECRET=OUTPUT_FROM_OPENSSL"
+EnvironmentFile=/etc/portfolio-api.env
 Restart=always
 RestartSec=10
 
@@ -366,7 +372,7 @@ Create `/etc/nginx/sites-available/portfolio`:
 ```nginx
 server {
     listen 80;
-    server_name phannaty.com www.phannaty.com;
+    server_name phanna.info www.phanna.info;
 
     root /var/www/phannaty-java-spring-boot/portfolio-frontend/dist;
     index index.html;
@@ -399,7 +405,7 @@ systemctl reload nginx
 Point your domain **A record** → `YOUR_SERVER_IP` and wait ~10 min, then:
 
 ```bash
-certbot --nginx -d phannaty.com -d www.phannaty.com
+certbot --nginx -d phanna.info -d www.phanna.info
 ```
 
 Auto-renews every 90 days — no action needed.
@@ -423,10 +429,10 @@ systemctl status portfolio-api   # should show "active (running)"
 Verify the site is live:
 ```bash
 curl http://localhost:8088/api/v1/profile   # API direct
-curl https://phannaty.com/api/v1/profile    # API through Nginx
+curl https://phanna.info/api/v1/profile    # API through Nginx
 ```
 
-Visit `https://phannaty.com` in your browser.
+Visit `https://phanna.info` in your browser.
 
 ---
 
@@ -436,7 +442,7 @@ Visit `https://phannaty.com` in your browser.
 ```bash
 git add .
 git commit -m "your update"
-git push origin master
+git push origin main
 ```
 
 **Server — deploy:**
@@ -452,10 +458,10 @@ git push origin master
 #!/bin/bash
 set -e
 
-echo "==> Pulling latest from GitLab..."
+echo "==> Pulling latest from GitHub..."
 cd /var/www/phannaty-java-spring-boot
 git fetch origin
-git reset --hard origin/master
+git reset --hard origin/main
 
 echo "==> Building frontend..."
 cd portfolio-frontend
@@ -488,7 +494,7 @@ journalctl -u portfolio-api -f
 curl http://localhost:8088/api/v1/profile
 
 # Test API through Nginx
-curl https://phannaty.com/api/v1/profile
+curl https://phanna.info/api/v1/profile
 
 # Nginx error logs
 tail -50 /var/log/nginx/error.log
@@ -502,9 +508,9 @@ tail -50 /var/log/nginx/error.log
 |---|---|---|
 | `403 Forbidden` | Nginx root path wrong or `dist/` missing | Check Nginx `root` directive; rebuild frontend |
 | `502 Bad Gateway` | Spring Boot not running | `systemctl status portfolio-api` + `journalctl -u portfolio-api -f` |
-| Spring Boot crash loop | Wrong DB credentials or JWT secret | Check env vars in `/etc/systemd/system/portfolio-api.service` |
+| Spring Boot crash loop | Wrong DB credentials or JWT secret | Check the values in `/etc/portfolio-api.env` |
 | `217/USER` systemd error | Invalid `User=` in service file | Remove `User=` line from the service file |
-| `git pull` merge conflict | Server has uncommitted local changes | `git reset --hard origin/master` then pull |
+| `git pull` merge conflict | Server has uncommitted local changes | `git reset --hard origin/main` then pull |
 | `npm run build` TS errors | TypeScript type-check failing on server | Use `npx vite build` instead |
 | `npm ci` error | `package-lock.json` out of sync | Use `npm install` instead |
 | `Permission denied` on deploy.sh | Missing execute bit | `chmod +x deploy.sh` |

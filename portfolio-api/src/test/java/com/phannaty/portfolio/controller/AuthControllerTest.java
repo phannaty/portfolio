@@ -11,7 +11,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "admin.seed-password=test-only-password")
 @AutoConfigureMockMvc
 @DisplayName("Auth Controller")
 class AuthControllerTest {
@@ -24,7 +24,7 @@ class AuthControllerTest {
     void login_withValidCredentials_returnsToken() throws Exception {
 
         String body = """
-                {"username": "admin", "password": "REDACTED"}
+                {"username": "admin", "password": "test-only-password"}
                 """;
 
         mockMvc.perform(post("/api/v1/auth/login")

@@ -5,4 +5,15 @@
 
 # OS cruft
 .DS_Store
-.claude
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Private files: secrets and personal documents
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*resume*.pdf
+DEPLOYMENT.docx

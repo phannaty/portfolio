@@ -14,7 +14,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "admin.seed-password=test-only-password")
 @AutoConfigureMockMvc
 @DisplayName("Experience Controller")
 class ExperienceControllerTest {
@@ -71,7 +71,7 @@ class ExperienceControllerTest {
         // Step 1: Login to get a JWT token
         // Laravel: $token = $this->postJson('/api/v1/auth/login', [...])->json('token')
         String loginBody = """
-                {"username": "admin", "password": "REDACTED"}
+                {"username": "admin", "password": "test-only-password"}
                 """;
 
         MvcResult loginResult = mockMvc.perform(post("/api/v1/auth/login")

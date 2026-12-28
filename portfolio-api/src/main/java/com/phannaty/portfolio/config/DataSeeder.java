@@ -16,6 +16,8 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.security.SecureRandom;
+import java.util.Base64;
 import java.util.List;
 
 /**
@@ -41,12 +43,16 @@ public class DataSeeder implements ApplicationRunner {
     private final AdminUserRepository adminUserRepository;
     private final PasswordEncoder passwordEncoder;
 
-    // Override via ADMIN_PASSWORD env var in production — never rely on the dev default.
-    @Value("${admin.seed-password:REDACTED}")
+    // Comes from the ADMIN_PASSWORD env var. Blank in dev = a random one is generated.
+    @Value("${admin.seed-password:}")
     private String adminSeedPassword;
 
     @Override
     public void run(ApplicationArguments args) {
+        // Runs even when the content is already seeded, so changing
+        // ADMIN_PASSWORD and restarting is enough to rotate the password.
+        syncAdminUser();
+
         // Guard: skip if data already exists (production safety)
         // Laravel equivalent: if (Model::count() === 0)
         if (experienceRepository.count() > 0) {
@@ -54,22 +60,42 @@ public class DataSeeder implements ApplicationRunner {
             return;
         }
 
-        seedAdminUser();
         seedExperiences();
         seedProjects();
         seedSkills();
         log.info("Database seeded successfully.");
     }
 
-    private void seedAdminUser() {
-        // Laravel equivalent: User::create(['password' => Hash::make('REDACTED')])
-        // BCrypt hashes the password — never store plain text
-        adminUserRepository.save(AdminUser.builder()
-                .username("admin")
-                .password(passwordEncoder.encode(adminSeedPassword))
-                .build());
+    /**
+     * Creates the admin user, or updates its password when ADMIN_PASSWORD changed.
+     * BCrypt hashes the password — plain text is never stored.
+     */
+    private void syncAdminUser() {
+        AdminUser admin = adminUserRepository.findByUsername("admin").orElse(null);
 
-        log.info("Admin user seeded. Username: admin. Set ADMIN_PASSWORD in prod — never rely on the dev default.");
+        if (admin == null) {
+            String password = adminSeedPassword;
+            if (password.isBlank()) {
+                password = randomPassword();
+                log.warn("ADMIN_PASSWORD is not set. Generated a password for user 'admin': {}", password);
+            }
+            adminUserRepository.save(AdminUser.builder()
+                    .username("admin")
+                    .password(passwordEncoder.encode(password))
+                    .build());
+            log.info("Admin user created.");
+        } else if (!adminSeedPassword.isBlank()
+                && !passwordEncoder.matches(adminSeedPassword, admin.getPassword())) {
+            admin.setPassword(passwordEncoder.encode(adminSeedPassword));
+            adminUserRepository.save(admin);
+            log.info("Admin password updated from ADMIN_PASSWORD.");
+        }
+    }
+
+    private static String randomPassword() {
+        byte[] bytes = new byte[18];
+        new SecureRandom().nextBytes(bytes);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
     private void seedExperiences() {

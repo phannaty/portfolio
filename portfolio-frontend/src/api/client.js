@@ -5,7 +5,7 @@ import axios from 'axios'
  * Laravel equivalent: Http::baseUrl(config('app.api_url'))
  *
  * Using '/api' as baseURL so Vite's proxy forwards it to localhost:8088 in dev.
- * In production, this hits https://api.phannaty.com/api directly.
+ * In production, this hits https://api.phanna.info/api directly.
  */
 const client = axios.create({
   baseURL: '/api/v1',

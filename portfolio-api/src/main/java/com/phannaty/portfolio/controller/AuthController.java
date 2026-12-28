@@ -22,7 +22,7 @@ public class AuthController {
 
     /**
      * POST /api/v1/auth/login
-     * Body: { "username": "admin", "password": "REDACTED" }
+     * Body: { "username": "admin", "password": "<your password>" }
      *
      * Returns: { "token": "eyJ...", "type": "Bearer", "username": "admin" }
      *
