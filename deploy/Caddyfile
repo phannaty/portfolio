@@ -36,5 +36,8 @@ www.phanna.info {
 
 # Old domain
 phannaty.com, www.phannaty.com {
+	# Browsers may still hold the old site. This makes them drop that copy,
+	# so the next visit reaches the redirect.
+	header Clear-Site-Data "\"cache\""
 	redir https://phanna.info{uri} permanent
 }
